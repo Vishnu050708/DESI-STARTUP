@@ -1,0 +1,50 @@
+// MOBILE NAVIGATION
+
+const menuToggle = document.getElementById("menuToggle");
+
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", function () {
+
+    navLinks.classList.toggle("open");
+
+});
+
+
+// CLOSE MENU AFTER CLICKING A LINK
+
+const navigationItems = document.querySelectorAll(".nav-links a");
+
+navigationItems.forEach(function (item) {
+
+    item.addEventListener("click", function () {
+
+        navLinks.classList.remove("open");
+
+    });
+
+});
+
+
+// CONTACT FORM
+
+const enquiryForm = document.getElementById("enquiryForm");
+
+enquiryForm.addEventListener("submit", function (event) {
+
+    event.preventDefault();
+
+    const customerName = document.getElementById("name").value;
+
+    document.getElementById("formMessage").textContent =
+        "Thank you, " + customerName + "! Your enquiry was received.";
+
+    enquiryForm.reset();
+
+});
+
+
+// CURRENT YEAR
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
